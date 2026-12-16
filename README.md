@@ -1,38 +1,32 @@
 # Stock Tracker
 
-**Live demo:** https://stock-tracker-2.vercel.app/
+Type a stock ticker, see its price history, a chart, and key fundamentals.
 
-## The problem
+**Live app:** https://stock-tracker-2.vercel.app/  
+**Case study:** [My portfolio on Notion](https://sachinbhandari.notion.site/Sachin-Bhandari-Portfolio-3ea4119cebad8139bbbbe18b1dfa529d)
 
-Checking a stock's price usually means opening a finance site cluttered with
-news, ads, and analyst opinions you didn't ask for. This app is for anyone
-who just wants to type a ticker and see its actual current price and recent
-history, with nothing else in the way.
+## Why I built it
+
+Over the summer I checked the market every day. Once school started, I didn't. I wanted a quick way to type in a ticker and see how it's been moving without opening a bunch of tabs.
 
 ## What it does
 
-Type a stock ticker (e.g. `AAPL`) — autocomplete suggests tickers as you
-type — and the app:
+Type a ticker (like `AAPL`) and the app:
 
-1. Fetches that stock's last ~100 trading days of real prices from a live
-   market data API — so there's a full chart on your very first lookup, not
-   just a single dot
-2. Saves each of those days (ticker, price, date) to a database. Existing
-   days get refreshed with the latest number instead of duplicated
-3. Shows the current price with a color-coded day-over-day change, a
-   fundamentals dashboard (P/E ratio, PEG, EPS, market cap, 52-week
-   high/low), and a price chart + recent-days table that toggle together
-   between a 1-week and 1-month view
+1. Pulls about 100 trading days of real prices from a market data API, so there is a full chart on the first lookup
+2. Saves each day (ticker, price, date) to a Postgres database
+3. Shows the current price with a color-coded daily change, a fundamentals view (P/E, PEG, EPS, market cap, 52-week range), and a chart and table that switch together between 1 week and 1 month
 
-It handles the messy real-world cases honestly instead of faking data:
-invalid tickers get a clear "not found" message, a closed market shows the
-last real trading day (labeled with its actual date), repeat lookups reuse
-that day's cached data instead of re-calling the API, a hit rate limit
-falls back to whatever's already cached with a clear message instead of a
-dead end, and a failed API call says so rather than showing a stale or
-made-up number. The whole UI supports a real light/dark toggle (not just
-following your OS setting), and no external call is ever made just to
-populate a suggestion or a keystroke.
+A few things it does to stay honest and stay under the free API limit:
+
+- A lookup checks the database first. If the ticker was already looked up today, it reuses that data instead of calling the API again
+- If the API's daily limit is hit, it says so and shows whatever is already saved
+- A bad ticker gets a clear "not found" message, and a closed market shows the last real trading day with its actual date
+- It never shows made-up numbers. If the data isn't there, it says that
+
+## How I built it
+
+I scoped every version, made the product calls (what to cut from v1, how long to cache data, the default view), reviewed each plan before any code was written, and tested the live app myself. Claude Code wrote the app's code, directed through Cursor. The only code I wrote by hand is two SQL queries, a filtered count and a GROUP BY summary of every ticker in the database.
 
 ## Screenshot
 

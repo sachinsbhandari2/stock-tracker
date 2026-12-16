@@ -1,12 +1,11 @@
 # Handoff: Stock Tracker
 
-Last updated 9/26/2026. Read this first, then v2-plan.md (kept for history —
+Last updated 12/16/2026. Read this first, then v2-plan.md (kept for history —
 its plan is now built).
 
 ## Current state: v4, shipped 9/26/2026
 - Code: https://github.com/sachinsbhandari2/stock-tracker
-- Live: https://stock-tracker-2.vercel.app/ (deploy + live check pending —
-  see "What's broken or rough")
+- Live: https://stock-tracker-2.vercel.app/
 - What it does, on top of v3's caching: a full visual redesign (Manrope/
   IBM Plex Mono fonts, a real user-toggleable dark mode — not just OS
   preference, no flash of the wrong theme on load — color-coded price
@@ -54,8 +53,9 @@ its plan is now built).
   which also removed the need for any weekend/holiday calendar logic.
 
 ## What's broken or rough
-- v4 verified working locally only — still needs to be deployed to Vercel
-  and checked live, same as v2/v3's rollout process.
+- Price history is stored in Supabase, and free Supabase projects pause after
+  about a week of inactivity. If the chart is empty on a first lookup, restore
+  the project from the Supabase dashboard.
 
 ## Next step: v4.1 — year toggle for the chart
 Not scoped in detail yet — do that at the start of the next session.
@@ -72,7 +72,7 @@ the same area of the codebase — kept as separate work when they're not)
   the date range already on the chart. Output: 3-4 sentences on what
   likely drove the biggest move in that range, with a source link for
   every claim. Depends on v2's real history to find a "biggest move." Not
-  scoped yet. Sachin is currently leaning against building this given it's
+  scoped yet. Currently leaning against building this given it's
   the one feature with real per-use cost — kept on the roadmap for a
   future revisit, not committed. Settle these in its Problem/Logic/Plan
   steps if revisited:
@@ -121,7 +121,4 @@ the same area of the codebase — kept as separate work when they're not)
   .env*, but check anyway). Keys stay in environment variables.
 
 ## Still owed
-- (done, 9/26/2026) Story step: short case study — see `case-study.md`,
-  now a living document. Update it via the `/career-handoff` skill
-  (`~/.claude/skills/career-handoff`) at the end of any session with real
-  shipped work, so it stays current for resume/LinkedIn/interview use.
+- (done) Story step: the short case study is part of the portfolio on Notion.

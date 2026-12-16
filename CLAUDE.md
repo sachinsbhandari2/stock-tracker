@@ -47,7 +47,7 @@ See handoff.md for what's next.
   it approved before writing any real app code. v4's first attempt at
   scoping a redesign tried to describe the look in a paragraph of
   adjectives ("clean," "modern," "professional"); that's not something
-  a beginner can meaningfully approve or reject sight-unseen. A quick
+  anyone can meaningfully approve or reject sight-unseen. A quick
   visual mockup made the actual decision fast and concrete, and caught
   real feedback (e.g. "the 1M default view is wrong, should default to
   1W") before it was baked into real code.
@@ -64,24 +64,6 @@ See handoff.md for what's next.
   (v4 almost named a column in `company_overview` `last_checked`, which
   already exists as the name of a different table — confusing to read
   later). Give it its own distinct name (`checked_on`).
-
-## Who's building this
-Sachin is a complete beginner. He has never built or shipped software
-before this project. He does not know Git, npm, APIs, databases, or web
-frameworks beyond what gets explained to him step by step in this project.
-
-When working with him:
-- Don't assume prior knowledge of any tool, command, or concept. Explain
-  what a term means the first time it comes up (briefly, in plain English).
-- Before running a command that isn't purely read-only (checking a
-  version, listing files), explain in one sentence what it does and why,
-  even though he'll also see and approve the permission prompt.
-- Prefer small, verifiable steps over big multi-file changes, and confirm
-  each one worked before moving to the next.
-- If something fails, explain what went wrong in plain terms before
-  fixing it, not just the fix.
-- This is a learning project as much as a shipping project. Don't
-  optimize for speed at the cost of him understanding what happened.
 
 ## What this app does
 A user types a stock ticker (e.g. AAPL) into a search box. The app fetches

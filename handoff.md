@@ -53,6 +53,10 @@ its plan is now built).
   which also removed the need for any weekend/holiday calendar logic.
 
 ## What's broken or rough
+- Fixed 12/22/2026: fundamentals now show their date, and say so when a
+  refresh fails. Before, old numbers were served with no sign they were old.
+  Why AAPL's numbers were still Sept. 25's was not confirmed. Check the date
+  the live app now shows.
 - Price history is stored in Supabase, and free Supabase projects pause after
   about a week of inactivity. If the chart is empty on a first lookup, restore
   the project from the Supabase dashboard.

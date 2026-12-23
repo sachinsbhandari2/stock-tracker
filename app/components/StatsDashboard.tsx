@@ -6,6 +6,8 @@ export type Overview = {
   marketCap: number | null;
   week52High: number | null;
   week52Low: number | null;
+  checkedOn: string;
+  stale?: boolean;
 };
 
 function formatMarketCap(value: number | null): string {
@@ -82,6 +84,12 @@ export default function StatsDashboard({
           </div>
         ))}
       </div>
+      {overview && (
+        <p className="mt-2 text-xs text-[var(--text-faint)]">
+          Fundamentals as of {overview.checkedOn}
+          {overview.stale && ". Couldn't get newer numbers just now."}
+        </p>
+      )}
     </div>
   );
 }

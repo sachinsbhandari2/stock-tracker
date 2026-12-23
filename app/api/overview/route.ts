@@ -43,6 +43,7 @@ function toResponseShape(row: OverviewRow) {
     marketCap: row.market_cap,
     week52High: row.week_52_high,
     week52Low: row.week_52_low,
+    checkedOn: row.checked_on,
   };
 }
 
@@ -82,6 +83,9 @@ export async function GET(request: NextRequest) {
     const response = await fetch(url);
     data = await response.json();
   } catch {
+    if (cachedRow) {
+      return NextResponse.json({ ...toResponseShape(cachedRow), stale: true });
+    }
     return NextResponse.json(
       { error: "Couldn't load stats right now, try again." },
       { status: 502 }
@@ -90,11 +94,22 @@ export async function GET(request: NextRequest) {
 
   if (data["Note"] || data["Information"]) {
     if (cachedRow) {
-      return NextResponse.json(toResponseShape(cachedRow));
+      return NextResponse.json({ ...toResponseShape(cachedRow), stale: true });
     }
     return NextResponse.json(
       { error: "Daily lookup limit reached — try again tomorrow." },
       { status: 429 }
+    );
+  }
+
+  // A reply with no Symbol has no fundamentals in it. Don't save it over good data.
+  if (!data["Symbol"]) {
+    if (cachedRow) {
+      return NextResponse.json({ ...toResponseShape(cachedRow), stale: true });
+    }
+    return NextResponse.json(
+      { error: "No fundamentals available for this ticker." },
+      { status: 404 }
     );
   }
 
